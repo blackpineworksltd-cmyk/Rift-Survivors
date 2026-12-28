@@ -799,7 +799,7 @@
       window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
 
       function renderRoster() {
-        rosterGrid.innerHTML = '';
+        rosterGrid.replaceChildren();
         const list = activeFilter === 'all' ? ROSTER : ROSTER.filter((r) => r.cat === activeFilter);
         list.forEach((item) => {
           const card = document.createElement('article');
