@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 640" width="1920" height="640">
+  <defs>
+    <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070a12"/>
+      <stop offset="100%" stop-color="#0d1323"/>
+    </linearGradient>
+    <linearGradient id="goldTxt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="640" fill="url(#bgL)"/>
+  <g transform="translate(148, 86) scale(0.915)">
+    
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1324"/>
+      <stop offset="100%" stop-color="#06080f"/>
+    </linearGradient>
+    <linearGradient id="goldBevel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="45%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="pineGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="45%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#062922"/>
+    </linearGradient>
+    <linearGradient id="pineDark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#05070c"/>
+    </linearGradient>
+    <linearGradient id="riftGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0f9ff"/>
+      <stop offset="45%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="aura" cx="50%" cy="46%" r="48%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0ea5e9" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#07090f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer forged shield medallion -->
+  <polygon points="146,24 366,24 476,134 476,328 256,488 36,328 36,134"
+           fill="#05070d" stroke="url(#goldBevel)" stroke-width="14" stroke-linejoin="miter"/>
+  <polygon points="156,44 356,44 454,142 454,318 256,462 58,318 58,142"
+           fill="url(#bgGrad)" stroke="#334155" stroke-width="5"/>
+
+  <!-- Subtle atmospheric emerald-cyan radial aura -->
+  <circle cx="256" cy="236" r="185" fill="url(#aura)"/>
+
+  <!-- Geometric forged gold diamond frame behind pine -->
+  <polygon points="256,74 406,228 256,382 106,228"
+           fill="none" stroke="url(#goldBevel)" stroke-width="4" opacity="0.65"/>
+  <polygon points="256,96 384,228 256,360 128,228"
+           fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.35"/>
+
+  <!-- Iconic 3-Tier Stylized Blackpine Silhouette (emerald edge facets + dark obsidian body) -->
+  <g stroke="url(#pineGrad)" stroke-width="7" stroke-linejoin="miter">
+    <!-- Top crown tier -->
+    <polygon points="256,88 332,202 180,202" fill="url(#pineDark)"/>
+    <!-- Middle bough tier -->
+    <polygon points="256,158 362,286 150,286" fill="url(#pineDark)"/>
+    <!-- Lower foundation tier -->
+    <polygon points="256,228 394,358 118,358" fill="url(#pineDark)"/>
+  </g>
+  <!-- Crisp sunlit left pine facets for dimensional 16-bit craft -->
+  <polygon points="256,92 256,198 186,198" fill="#10b981" opacity="0.22"/>
+  <polygon points="256,162 256,282 156,282" fill="#10b981" opacity="0.18"/>
+  <polygon points="256,232 256,354 124,354" fill="#10b981" opacity="0.15"/>
+  <!-- Trunk anvil base -->
+  <polygon points="232,358 280,358 292,412 220,412" fill="#0b0f1a" stroke="url(#goldBevel)" stroke-width="5"/>
+
+  <!-- Radiant Rift Diamond Core piercing the heart of the Blackpine -->
+  <g filter="url(#softGlow)">
+    <polygon points="256,144 300,236 256,328 212,236"
+             fill="url(#riftGlow)" stroke="#fef08a" stroke-width="5"/>
+  </g>
+  <polygon points="256,166 284,236 256,306 228,236" fill="#ffffff" opacity="0.88"/>
+  <polygon points="256,184 270,236 256,288 242,236" fill="#38bdf8" opacity="0.65"/>
+
+  <!-- Corner Gold Rivet Diamonds -->
+  <polygon points="256,12 268,24 256,36 244,24" fill="#fef08a"/>
+  <polygon points="476,224 488,236 476,248 464,236" fill="#fbbf24"/>
+  <polygon points="36,224 48,236 36,248 24,236" fill="#fbbf24"/>
+  <polygon points="256,474 268,486 256,498 244,486" fill="#fbbf24"/>
+
+  </g>
+  <line x1="680" y1="150" x2="680" y2="490" stroke="#2c3856" stroke-width="4"/>
+  <text x="742" y="308" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="900" font-size="112" letter-spacing="14">BLACKPINE</text>
+  <text x="746" y="422" fill="url(#goldTxt)" font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="800" font-size="88" letter-spacing="32">WORKS</text>
+  <rect x="746" y="458" width="440" height="4" fill="#34d399" opacity="0.85"/>
+  <polygon points="1210,460 1222,448 1234,460 1222,472" fill="#38bdf8"/>
+  <rect x="1258" y="458" width="440" height="4" fill="#fbbf24" opacity="0.7"/>
+</svg>
