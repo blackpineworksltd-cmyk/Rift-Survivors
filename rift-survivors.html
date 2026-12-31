@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rift Survivors — Blackpine Works | 16-Bit Endless Action Roguelite</title>
+    <link rel="icon" type="image/svg+xml" href="./media/brand/blackpine_works_icon.svg" />
+    <meta
+      name="description"
+      content="Rift Survivors by Blackpine Works — Command a 4-hero squad or go solo in a 16-bit endless action roguelite. 10 heroes, 9 weapon evolutions, Royal Codex, Hero Mastery, Rift Contracts, and 3 cursed arenas."
+    />
+    <meta property="og:title" content="Rift Survivors — Blackpine Works" />
+    <meta property="og:image" content="https://blackpineworksltd-cmyk.github.io/Rift-Survivors/media/header_capsule.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07090f;
+        --bg-elev: #0f1320;
+        --panel: #141a2b;
+        --border: #2c3856;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --gold: #fbbf24;
+        --gold-hi: #fef08a;
+        --cyan: #38bdf8;
+        --emerald: #34d399;
+        --crimson: #f43f5e;
+        --font-pixel: 'Press Start 2P', monospace;
+        --font-ui: 'Silkscreen', monospace;
+        --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
+      a { color: inherit; text-decoration: none; }
+      img { display: block; max-width: 100%; }
+      .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+      .topbar { position: sticky; top: 0; z-index: 40; background: rgba(7, 9, 15, 0.92); backdrop-filter: blur(10px); border-bottom: 2px solid rgba(251, 191, 36, 0.25); }
+      .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+      .brand { display: inline-flex; align-items: center; gap: 11px; font-family: var(--font-ui); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; color: #f8fafc; white-space: nowrap; }
+      .brand img { width: 36px; height: 36px; border-radius: 6px; border: 2px solid var(--gold); }
+      .nav-links { display: flex; align-items: center; gap: 18px; font-family: var(--font-ui); font-size: 11px; color: var(--muted); white-space: nowrap; }
+      .nav-links a:hover, .nav-links a.active { color: var(--gold-hi); }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-ui); font-weight: 700; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; padding: 10px 18px; border-radius: 5px; border: 2px solid #59698f; background: #202a42; color: #f8fafc; box-shadow: inset 0 -3px 0 #0d121f, 0 4px 0 #05070c; cursor: pointer; transition: transform 0.1s ease, filter 0.15s ease; white-space: nowrap; }
+      .btn:hover { filter: brightness(1.12); border-color: #93c5fd; transform: translateY(-1px); }
+      .btn-gold { background: linear-gradient(180deg, #f59e0b 0%, #b45309 100%); border-color: #fde68a; color: #fffbeb; box-shadow: inset 0 -3px 0 #78350f, 0 4px 0 #05070c, 0 0 22px rgba(245, 158, 11, 0.35); }
+      .btn-emerald { background: linear-gradient(180deg, #059669 0%, #065f46 100%); border-color: #6ee7b7; color: #ecfdf5; box-shadow: inset 0 -3px 0 #022c22, 0 4px 0 #05070c; }
+      .btn-lg { padding: 13px 24px; font-size: 13px; }
+
+      .hero { position: relative; min-height: 580px; display: flex; align-items: center; padding: 64px 0 72px; overflow: hidden; border-bottom: 2px solid var(--border); }
+      .hero-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 9, 15, 0.72) 0%, rgba(7, 9, 15, 0.48) 45%, rgba(7, 9, 15, 0.96) 100%), url('./media/hero_cover.jpg') center 35% / cover no-repeat; transform: scale(1.02); }
+      .hero-content { position: relative; z-index: 2; text-align: center; max-width: 860px; margin: 0 auto; }
+      .studio-pill { display: inline-flex; padding: 6px 14px; border-radius: 999px; background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(251, 191, 36, 0.55); color: var(--gold-hi); font-family: var(--font-ui); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 18px; }
+      .hero-logo { width: min(620px, 92vw); margin: -24px auto -18px; filter: drop-shadow(0 12px 32px rgba(0, 0, 0, 0.9)); }
+      .hero-tagline { margin: 14px auto 0; max-width: 680px; font-size: 17px; color: #f1f5f9; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); }
+      .hero-actions { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .platform-strip { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+      .platform-chip { padding: 5px 12px; border-radius: 4px; background: rgba(15, 20, 34, 0.86); border: 1px solid #334155; font-family: var(--font-ui); font-size: 11px; color: #cbd5e1; }
+
+      section { padding: 70px 0; }
+      .section-alt { background: linear-gradient(180deg, #0b0f1b 0%, #080b13 100%); border-top: 1px solid #1e293b; border-bottom: 1px solid #1e293b; }
+      .section-head { text-align: center; max-width: 720px; margin: 0 auto 38px; }
+      .eyebrow { font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan); margin-bottom: 10px; }
+      h2 { margin: 0; font-family: var(--font-pixel); font-size: clamp(18px, 3vw, 26px); line-height: 1.45; color: var(--gold-hi); text-shadow: 0 4px 0 #05070c; }
+      .section-desc { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+
+      .trailer-shell { max-width: 960px; margin: 0 auto; background: #0a0d16; border: 3px solid var(--gold); border-radius: 8px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72), 0 0 36px rgba(251, 191, 36, 0.14); }
+      .trailer-shell video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #04060c; }
+      .stats-bar { max-width: 960px; margin: 22px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      .stat-card { background: var(--panel); border: 2px solid var(--border); border-radius: 6px; padding: 16px 12px; text-align: center; }
+      .stat-num { font-family: var(--font-pixel); font-size: 20px; color: var(--gold); }
+      .stat-label { margin-top: 6px; font-family: var(--font-ui); font-size: 11px; color: var(--muted); text-transform: uppercase; }
+
+      .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .feature-card { background: var(--panel); border: 2px solid var(--border); border-top: 3px solid var(--accent, var(--cyan)); border-radius: 6px; padding: 20px 18px; }
+      .feature-kicker { font-family: var(--font-ui); font-size: 10px; color: var(--accent, var(--cyan)); text-transform: uppercase; letter-spacing: 0.08em; }
+      .feature-card h3 { margin: 8px 0 8px; font-family: var(--font-ui); font-size: 15px; color: #f8fafc; }
+      .feature-card p { margin: 0; font-size: 13.5px; color: #cbd5e1; }
+
+      .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; }
+      .filter-btn { font-family: var(--font-ui); font-size: 12px; padding: 8px 14px; border-radius: 5px; border: 2px solid var(--border); background: var(--bg-elev); color: var(--muted); cursor: pointer; }
+      .filter-btn.active { background: #1b2d4d; border-color: var(--cyan); color: #e0f2fe; }
+      .roster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+      .roster-card { background: var(--panel); border: 2px solid var(--card-col, var(--border)); border-radius: 7px; overflow: hidden; cursor: pointer; transition: transform 0.16s ease; display: flex; flex-direction: column; }
+      .roster-card:hover { transform: translateY(-4px); }
+      .roster-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+      .roster-body { padding: 12px 13px 14px; flex: 1; display: flex; flex-direction: column; }
+      .roster-role { font-family: var(--font-ui); font-size: 10px; color: var(--card-col, var(--cyan)); text-transform: uppercase; }
+      .roster-name { margin: 4px 0 6px; font-family: var(--font-ui); font-size: 14px; color: #f8fafc; }
+      .roster-lore { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+
+      .shots-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .shot-card { background: var(--panel); border: 2px solid var(--border); border-radius: 6px; overflow: hidden; cursor: pointer; transition: border-color 0.15s ease, transform 0.15s ease; }
+      .shot-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+      .shot-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+      .shot-cap { padding: 10px 12px; font-family: var(--font-ui); font-size: 11px; color: #cbd5e1; }
+
+      footer { border-top: 2px solid var(--border); padding: 28px 0 42px; background: #05070c; color: var(--muted); font-size: 13px; }
+      .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+      .footer-links a:hover { color: var(--cyan); }
+
+      .lightbox { position: fixed; inset: 0; z-index: 80; background: rgba(4, 6, 12, 0.92); display: none; align-items: center; justify-content: center; padding: 20px; }
+      .lightbox.open { display: flex; }
+      .lightbox-inner { max-width: 1040px; width: 100%; background: #0f1422; border: 2px solid var(--gold); border-radius: 8px; overflow: hidden; }
+      .lightbox-inner img { width: 100%; max-height: 74vh; object-fit: contain; background: #05070c; }
+      .lightbox-foot { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+      @media (max-width: 900px) { .nav-links { display: none; } .feature-grid, .shots-grid { grid-template-columns: repeat(2, 1fr); } .stats-bar { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px) { .feature-grid, .shots-grid { grid-template-columns: 1fr; } .hero { min-height: 500px; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="./index.html" class="brand">
+          <img src="./media/brand/blackpine_works_icon.svg" alt="Blackpine Works Crest" />
+          <span>BLACKPINE WORKS</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="./index.html">Studio Home</a>
+          <a href="./rift-survivors.html" class="active">Rift Survivors</a>
+          <a href="./rift-strider.html">Rift Strider</a>
+          <a href="#roster">Heroes &amp; Bosses</a>
+          <a href="#screenshots">Gallery</a>
+        </nav>
+        <div style="display: flex; gap: 8px;">
+          <a href="./index.html#contact" class="btn btn-gold">Steam</a>
+          <a href="./index.html#contact" class="btn btn-emerald">Google Play</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <div class="studio-pill">Blackpine Works · Version 1.0</div>
+        <img src="./media/logo.png" alt="Rift Survivors" class="hero-logo" />
+        <p class="hero-tagline">
+          Command a 4-hero squad—or brave the breach solo—in a relentless 16-bit endless action roguelite. Evolve 9 weapons, crown 5 Royal Master heroes, complete Rift Contracts, and survive multi-Warboss waves across 3 cursed arenas.
+        </p>
+        <div class="hero-actions">
+          <a href="#trailer" class="btn btn-gold btn-lg">▶ Watch 30s Trailer</a>
+          <a href="#features" class="btn btn-lg">Core Features</a>
+          <a href="./rift-strider.html" class="btn btn-emerald btn-lg">Also: Rift Strider →</a>
+        </div>
+        <div class="platform-strip">
+          <span class="platform-chip">Windows &amp; Steam Deck</span>
+          <span class="platform-chip">Android Phones &amp; Tablets</span>
+          <span class="platform-chip">Ultrawide 3440×1440 Ready</span>
+          <span class="platform-chip">Zero Ads · 100% Offline</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="trailer" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Official Gameplay Preview</div>
+          <h2>HOLD THE RIFT. STAY UNBROKEN.</h2>
+          <p class="section-desc">
+            Pure endless arcade survival with crisp 16-bit pixel art, atmospheric cathedral menu &amp; dynamic battle soundtracks, and explosive weapon evolutions.
+          </p>
+        </div>
+
+        <div class="trailer-shell">
+          <video controls playsinline preload="metadata" poster="./media/trailer_poster.png">
+            <source src="./media/trailer_30s.mp4" type="video/mp4" />
+          </video>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">Playable Heroes</div></div>
+          <div class="stat-card"><div class="stat-num">9</div><div class="stat-label">Lv.8 Weapon Evolutions</div></div>
+          <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Cursed Arenas</div></div>
+          <div class="stat-card"><div class="stat-num">∞</div><div class="stat-label">Pure Endless Mode</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Standard Edition Features</div>
+          <h2>KEY FEATURES</h2>
+          <p class="section-desc">
+            Every system built from the ground up for crisp action, meaningful choices, and rewarding progression.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card" style="--accent: #38bdf8;">
+            <div class="feature-kicker">Squad Stakes &amp; Solo Mode</div>
+            <h3>10 Heroes &amp; High-Stakes Rescue</h3>
+            <p>Lead a 4-hero squad or go Solo. Losing your Lead Captain always ends the run—downed supports silence their weapons until revived via pulsing beacons and offscreen <strong>REVIVE</strong> arrows.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: #fbbf24;">
+            <div class="feature-kicker">Synergy Crafting</div>
+            <h3>9 Evolved Weapons &amp; EVO! Glow</h3>
+            <p>Pair maxed Lv.8 weapons with matching Relics (highlighted by a pulsing gold <strong>EVO!</strong> slot) to unleash <em>Excalibur Tempest</em>, <em>Solar Cataclysm</em>, <em>Gatling Judgement</em>, and more—with Reroll &amp; Banish control.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: #34d399;">
+            <div class="feature-kicker">Focused Navigation</div>
+            <h3>4 Dedicated Menu Screens</h3>
+            <p>Clean, spacious screens for the <strong>Main Menu</strong> (with instant Quick Play), <strong>Champion Select</strong>, <strong>Arena &amp; Difficulty (Tiers I–V)</strong>, and full-screen <strong>Settings</strong>.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: #f43f5e;">
+            <div class="feature-kicker">Bosses &amp; High-Stakes Events</div>
+            <h3>Multi-Warboss Waves &amp; Slot-Reel Chests</h3>
+            <p>Hear the 5-second Warboss warhorn before facing Skullcrusher, Arch-Lich, and Broodqueen. Spin 3-column <strong>3× &amp; 5× Jackpot Chests</strong>, hunt early Rift Hoarders, and claim Cursed Altars.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: #a855f7;">
+            <div class="feature-kicker">Long-Term Progression</div>
+            <h3>Royal Codex, Mastery &amp; Contracts</h3>
+            <p>Track all <strong>9 Evolved Weapons</strong>, <strong>6 Relics</strong>, and <strong>9 Bestiary foes</strong> in the Royal Codex. Earn <strong>Bronze → Crown</strong> hero mastery perks, complete 3 rotating <strong>Rift Contracts</strong>, and chase 19 Steam Trophies.</p>
+          </article>
+
+          <article class="feature-card" style="--accent: #fb923c;">
+            <div class="feature-kicker">Dynamic Soundtrack &amp; Speed</div>
+            <h3>Original Music &amp; 175+ FPS Engine</h3>
+            <p>Cathedral harp &amp; flute Main Menu theme, smooth lowpass ducking on Pause/Level-Up/Chest, and 3 intense arena scores. Spatial-grid combat runs smoothly even at <strong>3440×1440 ultrawide</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="roster" class="section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Illustrated Codex · Click Any Card to Zoom</div>
+          <h2>HEROES &amp; RIFT WARBOSSES</h2>
+          <p class="section-desc">5 Vanguard champions, 5 crowned Royal Masters, and 3 colossal Rift Warbosses.</p>
+        </div>
+
+        <div class="filter-row" role="tablist" aria-label="Filter Roster">
+          <button class="filter-btn active" data-filter="all">All (13)</button>
+          <button class="filter-btn" data-filter="vanguard">Vanguard (5)</button>
+          <button class="filter-btn" data-filter="master">Royal Masters (5)</button>
+          <button class="filter-btn" data-filter="boss">Warbosses (3)</button>
+        </div>
+
+        <div id="rosterGrid" class="roster-grid"></div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Real In-Engine Footage</div>
+          <h2>SCREENSHOT GALLERY</h2>
+        </div>
+        <div class="shots-grid" id="shotsGrid"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container footer-inner">
+        <div>&copy; 2026 <strong>Blackpine Works</strong>. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="./index.html">Studio Home</a>
+          <a href="./rift-strider.html">Rift Strider</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+          <a href="mailto:blackpineworksltd@gmail.com">blackpineworksltd@gmail.com</a>
+        </div>
+      </div>
+    </footer>
+
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Media Preview">
+      <div class="lightbox-inner">
+        <img id="lbImg" src="" alt="" />
+        <div class="lightbox-foot">
+          <div>
+            <div id="lbTitle" style="font-family: var(--font-ui); font-size: 15px; color: var(--gold-hi);"></div>
+            <div id="lbSub" style="font-size: 13px; color: #cbd5e1; margin-top: 3px;"></div>
+          </div>
+          <button id="lbClose" class="btn" type="button">Close [ESC]</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const ROSTER = [
+        { cat: 'vanguard', slug: '01_sir_gareth', name: 'Sir Gareth', role: 'Human Knight · Vanguard', col: '#38bdf8', lore: 'Raises an octagonal lightning Shield Wall and cleaves through hordes with his Aegis Greatsword.' },
+        { cat: 'vanguard', slug: '02_archmage_kael', name: 'Archmage Kael', role: 'Human Wizard · Vanguard', col: '#fb923c', lore: 'Unleashes Overcharge fireball rings and accelerates arcane spellcasting across the arena.' },
+        { cat: 'vanguard', slug: '03_marksman_vance', name: 'Marksman Vance', role: 'Human Gunner · Vanguard', col: '#f59e0b', lore: 'Fires high-crit piercing Rift Repeater volleys that punch straight through armored phalanxes.' },
+        { cat: 'vanguard', slug: '04_alchemist_lyra', name: 'Alchemist Lyra', role: 'Human Alchemist · Vanguard', col: '#34d399', lore: 'Blankets corridors in corrosive emerald pools while healing her squad with Elixir Overflow.' },
+        { cat: 'vanguard', slug: '05_master_bram', name: 'Master Bram', role: 'Human Artilleryman · Vanguard', col: '#fb7185', lore: 'Lobs high-explosive Siege Mortar shells cleanly over dungeon walls onto clustered enemies.' },
+        { cat: 'master', slug: '06_king_gareth', name: 'King Gareth', role: 'Sovereign Knight · Royal Master', col: '#fbbf24', lore: 'Summons a Royal Retinue of 3 armored spectral knights orbiting his radiant Excalibur.' },
+        { cat: 'master', slug: '07_sovereign_kael', name: 'Sovereign Kael', role: 'Master Archmage · Royal Master', col: '#f59e0b', lore: 'Commands 3 orbiting Solar Crown orbs and rains a 12-comet Astral Cataclysm across the rift.' },
+        { cat: 'master', slug: '08_marshal_vance', name: 'Marshal Vance', role: 'Master Gunner · Royal Master', col: '#fde047', lore: 'Deploys flanking spectral Royal Riflemen alongside a 14-round gilded Gatling tracer fan.' },
+        { cat: 'master', slug: '09_arch_alchemist_lyra', name: 'Arch-Alchemist Lyra', role: 'Master Alchemist · Royal Master', col: '#10b981', lore: 'Conjures a golden Philosopher Storm transmutation circle that melts elites and heals allies.' },
+        { cat: 'master', slug: '10_siege_king_bram', name: 'Siege King Bram', role: 'Master Artilleryman · Royal Master', col: '#f43f5e', lore: 'Unleashes a 10-shell golden incendiary Royal Broadside from twin dreadnought cannons.' },
+        { cat: 'boss', slug: '11_warboss_skullcrusher', name: 'Warboss Skullcrusher', role: 'Rift Warboss · Outer Catacombs', col: '#ef4444', lore: 'A hulking ironclad orc chieftain whose seismic war-cleaver shockwaves shatter stone.' },
+        { cat: 'boss', slug: '12_dread_arch_lich', name: 'Dread Arch-Lich', role: 'Rift Warboss · Schwarzwald Crypt', col: '#c084fc', lore: 'An undying sorcerer king wielding twin Soulfire spirals and sky-splitting Void-Lightning pillars.' },
+        { cat: 'boss', slug: '13_xeno_broodqueen', name: 'Xeno Broodqueen', role: 'Rift Warboss · Ashen Hive', col: '#84cc16', lore: 'Colossal chitinous matriarch that floods the volcanic floor with corrosive neon-acid fans.' },
+      ];
+
+      const SHOTS = [
+        { file: '01_title_roster.jpg', title: 'Main Menu & Active Rift Contracts', sub: 'Clean Main Menu hub with cathedral harp music, Quick Play, Royal Codex, and 3 rotating Rift Contracts.' },
+        { file: '07_character_mastery.jpg', title: 'Champion Select & Hero Mastery', sub: 'Pick your Lead Captain & game mode with Bronze → Crown Mastery badges, permanent perks, and Personal Bests.' },
+        { file: '08_arena_difficulty.jpg', title: 'Arena & Difficulty Selection (Tiers I–V)', sub: 'Dedicated battlefield and Hazard Tier selector with clear HP, speed, spawn, gold, and XP multipliers.' },
+        { file: '09_royal_codex.jpg', title: 'Royal Codex · Weapons, Relics & Bestiary', sub: 'Track all 9 weapon evolutions, 6 relics, and every foe slain across your crusades.' },
+        { file: '02_catacombs_squad_frenzy.jpg', title: 'Outer Catacombs · 215× Rift Frenzy', sub: 'Evolved Excalibur Tempest, Solar Cataclysm, Gatling Judgement & Philosopher’s Plague.' },
+        { file: '03_schwarzwald_arch_lich.jpg', title: 'Schwarzwald Dark Forest', sub: 'Battle through moonlit gothic pines with Frost Absolute Zero & orbiting Void Rings.' },
+        { file: '04_ashen_citadel_crucible.jpg', title: 'Ashen Citadel · Siege Broadside', sub: 'Rain incendiary carpet mortars and erupting Infernal Crucibles across volcanic stone.' },
+        { file: '05_xeno_broodqueen_altar.jpg', title: 'Warbosses, Goblins & Cursed Altars', sub: 'Face Xeno Broodqueen while hunting fleeing Rift Hoarders and claiming Altar chests.' },
+        { file: '06_royal_armory_ascension.jpg', title: 'Sovereign Royal Armory', sub: 'Forge 12 permanent blessings through Base, Ascended (+1), and Sovereign (+2) tiers.' },
+      ];
+
+      let activeFilter = 'all';
+      const rosterGrid = document.getElementById('rosterGrid');
+      const shotsGrid = document.getElementById('shotsGrid');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbSub = document.getElementById('lbSub');
+
+      function openLightbox(src, title, sub) { lbImg.src = src; lbImg.alt = title; lbTitle.textContent = title; lbSub.textContent = sub; lb.classList.add('open'); }
+      function closeLightbox() { lb.classList.remove('open'); }
+      document.getElementById('lbClose').addEventListener('click', closeLightbox);
+      lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      function renderRoster() {
+        rosterGrid.replaceChildren();
+        const list = activeFilter === 'all' ? ROSTER : ROSTER.filter((r) => r.cat === activeFilter);
+        list.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'roster-card';
+          card.style.setProperty('--card-col', item.col);
+          card.innerHTML = `<img src="./media/cards/${item.slug}.jpg" alt="${item.name}" loading="lazy" /><div class="roster-body"><div class="roster-role">${item.role}</div><h3 class="roster-name">${item.name}</h3><p class="roster-lore">${item.lore}</p></div>`;
+          card.addEventListener('click', () => openLightbox(`./media/cards/${item.slug}.jpg`, `${item.name} — ${item.role}`, item.lore));
+          rosterGrid.appendChild(card);
+        });
+      }
+
+      SHOTS.forEach((s) => {
+        const el = document.createElement('article');
+        el.className = 'shot-card';
+        el.innerHTML = `<img src="./media/screenshots/${s.file}" alt="${s.title}" loading="lazy" /><div class="shot-cap">${s.title}</div>`;
+        el.addEventListener('click', () => openLightbox(`./media/screenshots/${s.file}`, s.title, s.sub));
+        shotsGrid.appendChild(el);
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeFilter = btn.dataset.filter;
+          renderRoster();
+        });
+      });
+
+      renderRoster();
+    </script>
+  </body>
+</html>
