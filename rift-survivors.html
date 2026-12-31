@@ -115,7 +115,16 @@
       .lightbox-foot { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
       @media (max-width: 900px) { .nav-links { display: none; } .feature-grid, .shots-grid { grid-template-columns: repeat(2, 1fr); } .stats-bar { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 600px) { .feature-grid, .shots-grid { grid-template-columns: 1fr; } .hero { min-height: 500px; } }
+      @media (max-width: 600px) {
+        .container { padding: 0 14px; }
+        .topbar-inner { gap: 8px; height: 58px; }
+        .brand { font-size: 11px; gap: 7px; }
+        .brand img { width: 28px; height: 28px; }
+        .topbar-inner .btn { padding: 7px 10px; font-size: 10px; }
+        .feature-grid, .shots-grid { grid-template-columns: 1fr; }
+        .hero { min-height: 480px; padding: 48px 0 56px; }
+        .hero-tagline { font-size: 15px; }
+      }
     </style>
   </head>
   <body>
@@ -210,9 +219,9 @@
           </article>
 
           <article class="feature-card" style="--accent: #34d399;">
-            <div class="feature-kicker">Focused Navigation</div>
-            <h3>4 Dedicated Menu Screens</h3>
-            <p>Clean, spacious screens for the <strong>Main Menu</strong> (with instant Quick Play), <strong>Champion Select</strong>, <strong>Arena &amp; Difficulty (Tiers I–V)</strong>, and full-screen <strong>Settings</strong>.</p>
+            <div class="feature-kicker">Focused Navigation &amp; Mutators</div>
+            <h3>4 Menu Screens &amp; Run Mutators</h3>
+            <p>Clean screens for the <strong>Main Menu</strong> (with instant Quick Play), <strong>Champion Select</strong>, <strong>Arena &amp; Difficulty (Tiers I–V)</strong>, and <strong>Settings</strong>. Stack optional <strong>Run Mutators</strong>—Blood Moon, Endless Swarm, Glass Cannon, and Haste Protocol—for bigger Gold &amp; XP multipliers.</p>
           </article>
 
           <article class="feature-card" style="--accent: #f43f5e;">
@@ -222,9 +231,9 @@
           </article>
 
           <article class="feature-card" style="--accent: #a855f7;">
-            <div class="feature-kicker">Long-Term Progression</div>
-            <h3>Royal Codex, Mastery &amp; Contracts</h3>
-            <p>Track all <strong>9 Evolved Weapons</strong>, <strong>6 Relics</strong>, and <strong>9 Bestiary foes</strong> in the Royal Codex. Earn <strong>Bronze → Crown</strong> hero mastery perks, complete 3 rotating <strong>Rift Contracts</strong>, and chase 19 Steam Trophies.</p>
+            <div class="feature-kicker">Long-Term Progression &amp; Daily Trials</div>
+            <h3>Royal Codex, Mastery &amp; Daily Trials</h3>
+            <p>Track all <strong>9 Evolved Weapons</strong>, <strong>6 Relics</strong>, <strong>9 Bestiary foes</strong>, and <strong>13 Illustrated Portraits</strong> in the Royal Codex. Earn <strong>Bronze → Crown</strong> mastery perks, tackle rotating <strong>Rift Contracts</strong>, test each day's seeded <strong>Daily Trial</strong>, and chase 19 Steam Trophies.</p>
           </article>
 
           <article class="feature-card" style="--accent: #fb923c;">

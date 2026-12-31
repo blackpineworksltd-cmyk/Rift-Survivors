@@ -103,7 +103,16 @@
       .lightbox-foot { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 
       @media (max-width: 900px) { .nav-links { display: none; } .feature-grid, .shots-grid { grid-template-columns: repeat(2, 1fr); } .stats-bar { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 600px) { .feature-grid, .shots-grid { grid-template-columns: 1fr; } .hero { min-height: 500px; } }
+      @media (max-width: 600px) {
+        .container { padding: 0 14px; }
+        .topbar-inner { gap: 8px; height: 58px; }
+        .brand { font-size: 11px; gap: 7px; }
+        .brand img { width: 28px; height: 28px; }
+        .topbar-inner .btn { padding: 7px 10px; font-size: 10px; }
+        .feature-grid, .shots-grid { grid-template-columns: 1fr; }
+        .hero { min-height: 480px; padding: 48px 0 56px; }
+        .hero-tagline { font-size: 15px; }
+      }
     </style>
   </head>
   <body>
@@ -195,9 +204,9 @@
           </article>
 
           <article class="feature-card" style="--accent: #c084fc;">
-            <div class="feature-kicker">Speedrun &amp; Trophy Mastery</div>
-            <h3>12 Steam Achievements &amp; Offline Play</h3>
-            <p>Chase Stage Par Speed Medals, Deathless Clears, and all 15 hidden Sovereign Crowns—with Steam Cloud, 5 custom biome chiptune scores, full controller support, and a sliding 8-way Android D-Pad.</p>
+            <div class="feature-kicker">Speedrun Ranks &amp; Mastery</div>
+            <h3>S–C Ranks, Par Splits &amp; Phase-2 Bosses</h3>
+            <p>Chase <strong>S / A / B / C Stage Ranks</strong>, Deathless Shields, 100% Campaign Mastery, live <strong>Checkpoint Par Splits</strong>, instant <strong>[R] Quick-Restart</strong>, enraged <strong>Phase-2 Warbosses</strong>, and 15 Sovereign Crowns—plus optional <strong>Assist Mode (+2 Max HP)</strong>, 12 Steam Achievements, Steam Cloud, and an 8-way Android D-Pad.</p>
           </article>
         </div>
       </div>
